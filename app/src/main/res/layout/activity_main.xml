@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" />
+
+    <!-- 1. OLDALVÁLASZTÓ NÉZET -->
+    <LinearLayout
+        android:id="@+id/sideSelectionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvChooseSide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Válassz oldalt"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="32dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imgLightSide"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_marginEnd="24dp"
+                android:contentDescription="Jó oldal logó"
+                android:scaleType="fitCenter"
+                android:src="@drawable/light_side"
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/imgDarkSide"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:contentDescription="Sötét oldal logó"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dark_side"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. KARAKTERVÁLASZTÓ NÉZET -->
+    <LinearLayout
+        android:id="@+id/characterSelectionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvCharacterTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:text="Válassz karaktert"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/characterContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="8dp" />
+        </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/btnBackToSides"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vissza"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp" />
+    </LinearLayout>
+
+    <!-- 3. FÉNYKARD NÉZET -->
+    <LinearLayout
+        android:id="@+id/saberLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvSelectedName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Luke Skywalker"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp" />
+
+        <ImageView
+            android:id="@+id/lightsaberImage"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/luke_off" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnBackToCharacters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vissza a karakterekhez"
+                android:layout_marginEnd="16dp" />
+
+            <Button
+                android:id="@+id/btnBackToStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Főoldal" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
